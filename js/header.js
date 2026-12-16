@@ -1,7 +1,7 @@
-// Подключение общего Header на всех страницах
+
 const holder = document.getElementById("header");
-const root = holder.dataset.root;      // "" для главной, "../" для pages/
-const active = holder.dataset.active;  // какая вкладка подсвечена
+const root = holder.dataset.root;      
+const active = holder.dataset.active;  
 
 const links = [
   { id: "home", text: "Главная", href: root + "index.html" },

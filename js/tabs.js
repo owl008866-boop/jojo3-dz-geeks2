@@ -1,4 +1,4 @@
-// Tab Slider: вкладки + кнопки «Назад / Вперёд»
+
 const tabButtons = document.querySelectorAll(".tab-btn");
 const tabPanels = document.querySelectorAll(".tab-panel");
 const prevBtn = document.querySelector("#prev");
@@ -8,7 +8,7 @@ const counter = document.querySelector("#counter");
 let current = 0;
 
 function showTab(index) {
-  // зацикливаем: после последней вкладки идёт первая
+  
   current = (index + tabButtons.length) % tabButtons.length;
 
   tabButtons.forEach((btn, i) => {
