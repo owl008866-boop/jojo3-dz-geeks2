@@ -68,8 +68,64 @@
       </div>
     </section>
   </main>
+  <form id="request-form" novalidate>
+  <h2>Заявка на участие в путешествии</h2>
 
-  <footer class="footer"><p>Фан-проект по «Приключениям ДжоДжо», часть 3. Домашнее задание.</p></footer>
+  <div class="form-row">
+    <div class="field">
+      <label for="name">Имя</label>
+      <input id="name" type="text" name="name" placeholder="Как к вам обращаться">
+      <p class="field-error"></p>
+    </div>
+
+    <div class="field">
+      <label for="phone">Телефон</label>
+      <input id="phone" type="tel" name="phone" placeholder="+996 555 123 456">
+      <p class="field-error"></p>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="field">
+      <label for="stand">Ваш Стенд</label>
+      <select id="stand" name="stand">
+        <option value="">Выберите Стенд</option>
+        <option value="star-platinum">Star Platinum</option>
+        <option value="the-world">The World</option>
+        <option value="crazy-diamond">Crazy Diamond</option>
+        <option value="gold-experience">Gold Experience</option>
+        <option value="stone-free">Stone Free</option>
+      </select>
+      <p class="field-error"></p>
+    </div>
+
+    <div class="field">
+      <label for="date">Дата отправления</label>
+      <input id="date" type="date" name="date">
+      <p class="field-error"></p>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="comment">Комментарий <span class="optional">(необязательно)</span></label>
+    <textarea id="comment" name="comment" rows="4" placeholder="Например, расскажите о способности вашего Стенда"></textarea>
+    <p class="field-error"></p>
+  </div>
+
+  <div class="field">
+    <label class="checkbox">
+      <input type="checkbox" name="agree">
+      Согласен на обработку персональных данных
+    </label>
+    <p class="field-error"></p>
+  </div>
+
+  <button type="submit">Отправить заявку</button>
+
+  <p id="form-success" class="form-success"></p>
+</form>
+
+  <script src="../js/route.js"></script>
   <script src="../js/header.js"></script>
   <script src="../js/tabs.js"></script>
 <script src="../js/common.js"></script>

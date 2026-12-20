@@ -326,3 +326,93 @@ a{
 @media (prefers-reduced-motion:reduce){
   .tab-panel.active{animation:none}
 }
+
+
+/* ===== Форма заявки ===== */
+.request-form{
+  margin-top:48px;
+  padding:24px;
+  background:var(--violet);
+  border-left:8px solid var(--magenta)
+}
+.request-form h2{
+  margin:0 0 16px;
+  font-size:26px;
+  color:var(--gold)
+}
+.form-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px
+}
+.field{
+  margin-bottom:16px
+}
+.field label{
+  display:block;
+  margin-bottom:6px;
+  font-family:Arial,sans-serif;
+  font-size:14px;
+  color:var(--sand)
+}
+.field input:not([type=checkbox]),
+.field select,
+.field textarea{
+  width:100%;
+  padding:10px 12px;
+  background:var(--night);
+  color:var(--text);
+  border:2px solid #43308f;
+  border-radius:4px;
+  font-family:Arial,sans-serif;
+  font-size:16px;
+  color-scheme:dark
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus{
+  outline:none;
+  border-color:var(--gold)
+}
+.field .invalid{
+  border-color:#ff6b7a
+}
+.field .checkbox{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:0
+}
+.optional{
+  color:var(--muted)
+}
+.field-error{
+  display:none;
+  margin:4px 0 0;
+  font-family:Arial,sans-serif;
+  font-size:14px;
+  color:#ff6b7a
+}
+.request-form button[type=submit]{
+  padding:12px 26px;
+  background:var(--gold);
+  color:var(--night);
+  border:0;
+  border-radius:4px;
+  font-family:Arial,sans-serif;
+  font-weight:bold;
+  cursor:pointer
+}
+.request-form button[type=submit]:hover{
+  background:var(--sand)
+}
+.form-success{
+  display:none;
+  margin:16px 0 0;
+  padding:12px 16px;
+  border-left:4px solid #2fd48a;
+  background:rgba(47,212,138,.12)
+}
+@media(max-width:600px){
+  .form-row{grid-template-columns:1fr}
+}

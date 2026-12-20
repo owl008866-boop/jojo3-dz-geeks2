@@ -1,5 +1,8 @@
 
 document.addEventListener('DOMContentLoaded', () => {
+  // На странице с формой заявки модалку не показываем
+  if (document.querySelector('#request-form')) return;
+
   const TITLE = 'Оставьте заявку';
   const TEXT = 'Заполните поля, и мы свяжемся с вами.';
   const ACCENT = '#2563eb';
