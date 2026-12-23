@@ -8,6 +8,7 @@ const links = [
   { id: "heroes", text: "Герои", href: root + "pages/heroes.html" },
   { id: "stands", text: "Стенды", href: root + "pages/stands.html" },
   { id: "route", text: "Маршрут", href: root + "pages/route.html" },
+  { id: "cards", text: "Карточки", href: root + "pages/cards.html" },
   { id: "enemies", text: "Враги", href: root + "pages/enemies.html" },
 ];
 

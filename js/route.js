@@ -3,7 +3,7 @@ const successBox = document.querySelector('#form-success');
 
 const fields = [...form.elements].filter((el) => el.name);
 
-// Локальная дата сегодня (не UTC), чтобы нельзя было выбрать прошедший день
+
 const pad = (n) => String(n).padStart(2, '0');
 const now = new Date();
 const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
