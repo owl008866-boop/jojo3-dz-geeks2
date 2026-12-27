@@ -18,4 +18,5 @@ holder.innerHTML = `
     <nav class="nav">
       ${links.map(l => `<a href="${l.href}" class="${l.id === active ? "active" : ""}">${l.text}</a>`).join("")}
     </nav>
+    <button type="button" id="theme-toggle" class="theme-toggle">Светлая тема</button>
   </header>`;
