@@ -34,6 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <input type="text" placeholder="Ваше имя">
         <input type="tel" placeholder="Ваш телефон">
         <button type="button" class="modal__send">Отправить</button>
+        <p class="modal__status" aria-live="polite"></p>
       </div>
     </div>`);
 
@@ -50,6 +51,29 @@ document.addEventListener('DOMContentLoaded', () => {
     modal.classList.remove('is-open');
     document.body.style.overflow = '';
   };
+
+  const [nameInput, phoneInput] = modal.querySelectorAll('input');
+  const sendButton = modal.querySelector('.modal__send');
+  const status = modal.querySelector('.modal__status');
+
+  sendButton.addEventListener('click', async () => {
+    const name = nameInput.value.trim();
+    const phone = phoneInput.value.trim();
+    if (name.length < 2 || !/^\+?\d{9,12}$/.test(phone.replace(/[\s()-]/g, ''))) {
+      status.textContent = 'Введите имя и корректный номер телефона.';
+      return;
+    }
+    sendButton.disabled = true;
+    try {
+      await sendTelegram(`Заявка с сайта\nИмя: ${name}\nТелефон: ${phone}`);
+      status.textContent = 'Заявка отправлена.';
+      nameInput.value = phoneInput.value = '';
+    } catch (error) {
+      console.error(error);
+      status.textContent = 'Не отправилось. Попробуйте ещё раз.';
+    }
+    sendButton.disabled = false;
+  });
 
   const timer = setTimeout(openModal, DELAY);
 

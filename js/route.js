@@ -70,7 +70,9 @@ fields.forEach((field) => {
   field.addEventListener('change', () => setError(field, ''));
 });
 
-form.addEventListener('submit', (event) => {
+const submitButton = form.querySelector('[type=submit]');
+
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
   successBox.style.display = 'none';
 
@@ -78,10 +80,26 @@ form.addEventListener('submit', (event) => {
   if (results.includes(false)) return;
 
   const formValues = Object.fromEntries(new FormData(form).entries());
-  console.log(formValues);
+  const stand = form.elements.stand.selectedOptions[0].text;
+  const text = [
+    'Заявка на путешествие',
+    `Имя: ${formValues.name}`,
+    `Телефон: ${formValues.phone}`,
+    `Стенд: ${stand}`,
+    `Дата: ${formValues.date}`,
+    `Комментарий: ${formValues.comment || 'нет'}`,
+  ].join('\n');
 
-  successBox.textContent =
-    `Йо-йо, ${formValues.name}! Мы свяжемся с вами по номеру ${formValues.phone}.`;
+  submitButton.disabled = true;
+  try {
+    await sendTelegram(text);
+    successBox.textContent =
+      `Йо-йо, ${formValues.name}! Мы свяжемся с вами по номеру ${formValues.phone}.`;
+    form.reset();
+  } catch (error) {
+    console.error(error);
+    successBox.textContent = 'Заявка не отправилась. Попробуйте ещё раз.';
+  }
   successBox.style.display = 'block';
-  form.reset();
+  submitButton.disabled = false;
 });

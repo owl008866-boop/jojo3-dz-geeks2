@@ -19,6 +19,7 @@
 .jj-card img{width:100%;height:220px;object-fit:cover;margin-bottom:16px}
 </style>
   <script src="../js/theme.js"></script>
+  <script src="../js/telegram.js"></script>
 </head>
 <body>
   <div id="header" data-root="../" data-active="cards"></div>
@@ -38,7 +39,7 @@
       <details><summary>Стенд: Hermit Purple</summary>Колючие лозы. Помогают искать цель с помощью фото или карты.</details>
     </article>
     <article class="jj-card" style="--c:#d93a2b">
-      <img src="../img/AvdolAvAnim.webp" alt="Мухаммед Авдол" loading="lazy" onerror="this.remove()">
+      <img src="../img/AvdolAvAnim.webp" alt="Мухаммед Абдул" loading="lazy" onerror="this.remove()">
       <h3>Мухаммед Абдул</h3><p>Гадалец из Египта и друг Джозефа.</p>
       <details><summary>Стенд: Magician’s Red</summary>Управляет огнём.</details>
     </article>
@@ -59,8 +60,14 @@
     </article>
   </div>
 </section>
+    <section class="jj">
+      <h2 class="section-title">Персонажи из API</h2>
+      <p id="api-status" class="lead" aria-live="polite">Загрузка…</p>
+      <div class="jj-grid" id="api-cards"></div>
+    </section>
   </main>
   <script src="../js/header.js"></script>
   <script src="../js/common.js"></script>
+  <script src="../js/api.js"></script>
 </body>
 </html>
